@@ -1,0 +1,343 @@
+BY:-HONEY SONI(CY14)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CYBER 4TH TT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon: #00ff41;
+            --bg: #0a0a0a;
+            --surface: #121212;
+            --border: rgba(0, 255, 65, 0.2);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--neon);
+            font-family: 'Fira Code', monospace;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .glow-text { text-shadow: 0 0 10px rgba(0, 255, 65, 0.5); }
+
+        .active-session-bg {
+            background: linear-gradient(180deg, rgba(0, 255, 65, 0.08) 0%, transparent 100%);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .status-dot {
+            height: 8px; width: 8px;
+            background-color: var(--neon);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--neon);
+        }
+
+        .signature {
+            font-size: 8px;
+            letter-spacing: 2px;
+            color: #004411;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        select {
+            appearance: none;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            color: var(--neon);
+            padding: 10px 12px;
+            border-radius: 8px;
+            width: 100%;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .recon-item {
+            border-left: 2px solid #1a1a1a;
+            transition: all 0.3s;
+        }
+        .recon-item:hover {
+            border-left-color: var(--neon);
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #222;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--neon);
+            box-shadow: 0 0 10px var(--neon);
+            transition: width 1s linear;
+        }
+    </style>
+</head>
+<body class="p-4 space-y-4">
+
+    <!-- Top Signature -->
+    <div class="signature text-center mb-1">
+        // DESIGNED_BY::HONEY_SONI //
+    </div>
+
+    <!-- Simple Header -->
+    <header class="flex justify-between items-end pb-2 border-b border-green-900/40">
+        <div>
+            <h1 class="text-xl font-bold glow-text leading-none">CYBER 4TH TT</h1>
+            <p id="live-date" class="text-[10px] text-green-800 font-bold mt-1"></p>
+        </div>
+        <div id="live-clock" class="text-2xl font-bold tabular-nums">00:00:00</div>
+    </header>
+
+    <!-- Tactical Status Card -->
+    <section class="mobile-card p-5 active-session-bg relative overflow-hidden">
+        <div class="flex justify-between items-start mb-4">
+            <span id="session-label" class="text-[10px] uppercase tracking-widest bg-green-900/30 px-2 py-1 rounded text-green-400 font-bold border border-green-500/20">STATUS</span>
+            <span id="countdown" class="text-2xl font-bold tabular-nums text-white">00m</span>
+        </div>
+        
+        <div id="current-subject" class="text-lg font-bold mb-1 leading-tight uppercase">SCANNING...</div>
+        <div id="session-status" class="text-xs text-green-600 mb-4 flex items-center gap-2">
+            <span class="status-dot animate-pulse"></span>
+            Initializing interface...
+        </div>
+
+        <div class="progress-bar">
+            <div id="session-progress" class="progress-fill" style="width: 0%"></div>
+        </div>
+    </section>
+
+    <!-- Operational Schedule -->
+    <div class="mobile-card overflow-hidden">
+        <div class="bg-green-900/10 p-3 border-b border-green-900/30">
+            <span class="text-[10px] font-bold uppercase tracking-wider">Operational Schedule (BTIRT)</span>
+        </div>
+        
+        <div class="overflow-x-auto no-scrollbar">
+            <table class="w-full text-left border-collapse text-[10px]">
+                <thead>
+                    <tr class="text-green-900 border-b border-green-900/20 whitespace-nowrap">
+                        <th class="p-3 font-bold">D</th>
+                        <th class="p-3">10-11</th>
+                        <th class="p-3">11-12</th>
+                        <th class="p-3">12-01</th>
+                        <th class="p-3 text-orange-700">LUNCH</th>
+                        <th class="p-3">01:40</th>
+                        <th class="p-3">02:40</th>
+                        <th class="p-3 text-white glow-text">03:40-04:30</th>
+                    </tr>
+                </thead>
+                <tbody id="timetable-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Subject Finder -->
+    <section class="mobile-card p-4 space-y-3">
+        <div class="flex items-center gap-2 border-b border-green-900/30 pb-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-green-700">Recon_Finder</span>
+        </div>
+        
+        <div>
+            <select id="subject-selector" onchange="runRecon()">
+                <option value="">-- SELECT TARGET --</option>
+            </select>
+        </div>
+
+        <div id="recon-results" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
+            <div class="text-[10px] text-green-900 italic py-2 text-center">Awaiting target selection...</div>
+        </div>
+    </section>
+
+    <!-- Bottom Signature -->
+    <footer class="text-center pt-2 space-y-1">
+        <p class="text-[9px] text-green-900 font-bold uppercase tracking-tighter">BTIRT Cyber Security • Tactical Unit</p>
+        <p class="text-[10px] text-green-500 font-bold tracking-[0.2em] opacity-80 uppercase">This Page is designed by HONEY SONI</p>
+    </footer>
+
+    <script>
+        const schedule = {
+            "MON": ["CN (SK)", "OS LAB (DR.PB)", "OS LAB (DR.PB)", "LUNCH", "COM SKILLS / DPB", "LA (AJ)", "DBMS (JK)"],
+            "TUE": ["OS (DR.PB)", "FCS (AU)", "DBMS (JK)", "LUNCH", "COM SKILLS / AV", "PYTHON LAB (AV)", "PYTHON LAB (AV)"],
+            "WED": ["OS (DR.PB)", "CN (SK)", "LA (AJ)", "LUNCH", "COM SKILLS / SK", "DBMS (JK)", "LA (AJ)"],
+            "THU": ["FCS (AU)", "LA (AJ)", "CN (SK)", "LUNCH", "COM SKILLS / PNP", "DBMS LAB", "DBMS LAB"],
+            "FRI": ["FCS (AU)", "LIB / MENTOR", "INTERNSHIP (JK)", "LUNCH", "COM SKILLS / AU", "PYTHON LAB (AV)", "PYTHON LAB (AV)"],
+            "SAT": ["FCS LAB (AU)", "FCS LAB (AU)", "LA (AJ)", "LUNCH", "OS (DR.PB)", "CN LAB (SK)", "CN LAB (SK)"]
+        };
+
+        const subjectGlossary = {
+            "CN": "Computer Networks",
+            "OS": "Operating System",
+            "DBMS": "Database Management System",
+            "FCS": "Fundamentals of Cyber Security",
+            "LA": "Linear Algebra",
+            "COM": "Communication Skills",
+            "PYTHON": "Python Programming",
+            "LIB": "Library Research",
+            "INTERNSHIP": "Field Internship",
+            "LUNCH": "Lunch Break"
+        };
+
+        const slots = [
+            { s: 600, e: 660, t: "10:00 - 11:00", l: "1st Lecture" },
+            { s: 660, e: 720, t: "11:00 - 12:00", l: "2nd Lecture" },
+            { s: 720, e: 780, t: "12:00 - 01:00", l: "3rd Lecture" },
+            { s: 780, e: 820, t: "01:00 - 01:40", l: "Lunch Break" },
+            { s: 820, e: 880, t: "01:40 - 02:40", l: "4th Lecture" },
+            { s: 880, e: 940, t: "02:40 - 03:40", l: "5th Lecture" },
+            { s: 940, e: 990, t: "03:40 - 04:30", l: "6th Lecture" }
+        ];
+
+        function getFullSubjectName(sub) {
+            const short = sub.split(' ')[0].split('/')[0].split('-')[0];
+            const fullName = subjectGlossary[short.toUpperCase()] || subjectGlossary[short.substring(0, 3).toUpperCase()] || sub;
+            return `${fullName} (${sub})`;
+        }
+
+        function update() {
+            const now = new Date();
+            const mins = now.getHours() * 60 + now.getMinutes();
+            const dayMap = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+            const currentDay = dayMap[now.getDay()];
+
+            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-GB');
+            document.getElementById('live-date').innerText = now.toDateString().toUpperCase();
+
+            let found = false;
+            if (schedule[currentDay]) {
+                slots.forEach((slot, i) => {
+                    if (mins >= slot.s && mins < slot.e) {
+                        const sub = schedule[currentDay][i];
+                        document.getElementById('current-subject').innerText = getFullSubjectName(sub);
+                        document.getElementById('countdown').innerText = `${slot.e - mins}m`;
+                        document.getElementById('session-progress').style.width = `${((mins - slot.s) / (slot.e - slot.s)) * 100}%`;
+                        document.getElementById('session-label').innerText = "Lecture Started";
+                        document.getElementById('session-status').innerText = slot.l;
+                        found = true;
+                    }
+                });
+            }
+
+            if (!found) {
+                document.getElementById('current-subject').innerText = mins < 600 ? "IDLE_STANDBY" : "OFFLINE";
+                document.getElementById('session-label').innerText = "STATUS";
+                document.getElementById('session-status').innerText = mins < 600 ? "Awaiting 10:00 Sequence" : "Daily Missions Over";
+                document.getElementById('countdown').innerText = "--";
+                document.getElementById('session-progress').style.width = "0%";
+            }
+        }
+
+        function populateSelector() {
+            const subjects = new Set();
+            Object.values(schedule).forEach(dayArr => {
+                dayArr.forEach(sub => { 
+                    if(sub === "LUNCH") return;
+                    if(sub.startsWith("COM")) {
+                        subjects.add("COMMUNICATION SKILLS");
+                    } else {
+                        subjects.add(sub);
+                    }
+                });
+            });
+            const selector = document.getElementById('subject-selector');
+            Array.from(subjects).sort().forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.innerText = sub;
+                selector.appendChild(opt);
+            });
+        }
+
+        function runRecon() {
+            const target = document.getElementById('subject-selector').value;
+            const container = document.getElementById('recon-results');
+            container.innerHTML = '';
+
+            if (!target) {
+                container.innerHTML = '<div class="text-[10px] text-green-900 italic py-2 text-center">Awaiting target selection...</div>';
+                return;
+            }
+
+            for (const day in schedule) {
+                const daySessions = schedule[day];
+                for (let i = 0; i < daySessions.length; i++) {
+                    const sub = daySessions[i];
+                    const isMatch = (target === "COMMUNICATION SKILLS" && sub.startsWith("COM")) || (sub === target);
+                    
+                    if (isMatch) {
+                        let displayTime = slots[i].t;
+                        let duration = 60;
+                        let labelSuffix = "";
+
+                        if (i + 1 < daySessions.length && daySessions[i + 1] === sub) {
+                            const combinedEnd = slots[i + 1].t.split(' - ')[1];
+                            const combinedStart = slots[i].t.split(' - ')[0];
+                            displayTime = `${combinedStart} - ${combinedEnd}`;
+                            duration = 110; 
+                            labelSuffix = " (LAB_CONSOLIDATED)";
+                            i++; 
+                        }
+
+                        const div = document.createElement('div');
+                        div.className = "recon-item p-2 bg-black/40 rounded border border-white/5 flex justify-between items-center text-[10px] mb-1";
+                        div.innerHTML = `
+                            <div>
+                                <span class="text-green-500 font-bold">${day}</span>
+                                <span class="text-gray-500 ml-2">${displayTime}${labelSuffix}</span>
+                            </div>
+                            <div class="text-green-800 font-bold">${duration} MIN</div>
+                        `;
+                        container.appendChild(div);
+                    }
+                }
+            }
+        }
+
+        function buildTable() {
+            const body = document.getElementById('timetable-body');
+            const dayMap = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+            const today = dayMap[new Date().getDay()];
+            
+            for (const day in schedule) {
+                const tr = document.createElement('tr');
+                const isToday = day === today;
+                tr.className = isToday ? "bg-green-500/10 text-white" : "border-b border-gray-900/30 opacity-40";
+                
+                let html = `<td class="p-3 font-bold ${isToday ? 'text-green-400' : 'text-green-900'}">${day.charAt(0)}</td>`;
+                schedule[day].forEach(sub => {
+                    const cleanName = sub.split(' ')[0];
+                    html += `<td class="p-3">${cleanName}</td>`;
+                });
+                tr.innerHTML = html;
+                body.appendChild(tr);
+            }
+        }
+
+        buildTable();
+        populateSelector();
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
+
+
+
