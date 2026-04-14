@@ -1,4 +1,4 @@
-BY:-HONEY SONI(CY14)
+BY:- HONEY SONI (CY14)
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +13,7 @@ BY:-HONEY SONI(CY14)
             --bg: #0a0a0a;
             --surface: #121212;
             --border: rgba(0, 255, 65, 0.2);
+            --upcoming: #facc15;
         }
 
         body {
@@ -89,25 +90,55 @@ BY:-HONEY SONI(CY14)
             box-shadow: 0 0 10px var(--neon);
             transition: width 1s linear;
         }
+
+        .upcoming-glow {
+            border-left: 4px solid var(--upcoming);
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.05) 0%, transparent 100%);
+        }
+
+        @keyframes radar-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 65, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 65, 0); }
+        }
+
+        .active-node {
+            position: relative;
+            color: white !important;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        .active-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 35px;
+            height: 35px;
+            border: 2px solid var(--neon);
+            border-radius: 50%;
+            animation: radar-pulse 2s infinite;
+            z-index: -1;
+        }
     </style>
 </head>
 <body class="p-4 space-y-4">
 
-    <!-- Top Signature -->
     <div class="signature text-center mb-1">
         // DESIGNED_BY::HONEY_SONI //
     </div>
 
-    <!-- Simple Header -->
     <header class="flex justify-between items-end pb-2 border-b border-green-900/40">
         <div>
-            <h1 class="text-xl font-bold glow-text leading-none">CYBER 4TH TT</h1>
+            <h1 class="text-xl font-bold glow-text leading-none uppercase">Cyber 4th TT</h1>
             <p id="live-date" class="text-[10px] text-green-800 font-bold mt-1"></p>
         </div>
-        <div id="live-clock" class="text-2xl font-bold tabular-nums">00:00:00</div>
+        <div id="live-clock" class="text-xl font-bold tabular-nums text-white">00:00:00</div>
     </header>
 
-    <!-- Tactical Status Card -->
+    <!-- STATUS TAB (Active Session) -->
     <section class="mobile-card p-5 active-session-bg relative overflow-hidden">
         <div class="flex justify-between items-start mb-4">
             <span id="session-label" class="text-[10px] uppercase tracking-widest bg-green-900/30 px-2 py-1 rounded text-green-400 font-bold border border-green-500/20">STATUS</span>
@@ -125,6 +156,20 @@ BY:-HONEY SONI(CY14)
         </div>
     </section>
 
+    <!-- NEXT UPCOMING LECTURE TAB (Persistent) -->
+    <section id="upcoming-card" class="mobile-card p-4 upcoming-glow">
+        <div class="flex justify-between items-center">
+            <div class="space-y-1">
+                <span id="next-label" class="text-[9px] uppercase font-bold text-yellow-600 tracking-[0.2em]">Next Target</span>
+                <div id="next-subject" class="text-sm font-bold text-white uppercase truncate max-w-[200px]">Waiting...</div>
+            </div>
+            <div class="text-right">
+                <span id="next-time-label" class="text-[9px] uppercase font-bold text-gray-500">Entry Time</span>
+                <div id="next-time" class="text-sm font-bold text-yellow-500 tabular-nums">--:--</div>
+            </div>
+        </div>
+    </section>
+
     <!-- Operational Schedule -->
     <div class="mobile-card overflow-hidden">
         <div class="bg-green-900/10 p-3 border-b border-green-900/30">
@@ -132,10 +177,10 @@ BY:-HONEY SONI(CY14)
         </div>
         
         <div class="overflow-x-auto no-scrollbar">
-            <table class="w-full text-left border-collapse text-[10px]">
+            <table id="schedule-table" class="w-full text-center border-collapse text-[10px]">
                 <thead>
                     <tr class="text-green-900 border-b border-green-900/20 whitespace-nowrap">
-                        <th class="p-3 font-bold">D</th>
+                        <th class="p-3 font-bold text-left">D</th>
                         <th class="p-3">10-11</th>
                         <th class="p-3">11-12</th>
                         <th class="p-3">12-01</th>
@@ -150,7 +195,6 @@ BY:-HONEY SONI(CY14)
         </div>
     </div>
 
-    <!-- Subject Finder -->
     <section class="mobile-card p-4 space-y-3">
         <div class="flex items-center gap-2 border-b border-green-900/30 pb-2">
             <span class="text-[10px] font-bold uppercase tracking-widest text-green-700">Recon_Finder</span>
@@ -167,7 +211,6 @@ BY:-HONEY SONI(CY14)
         </div>
     </section>
 
-    <!-- Bottom Signature -->
     <footer class="text-center pt-2 space-y-1">
         <p class="text-[9px] text-green-900 font-bold uppercase tracking-tighter">BTIRT Cyber Security • Tactical Unit</p>
         <p class="text-[10px] text-green-500 font-bold tracking-[0.2em] opacity-80 uppercase">This Page is designed by HONEY SONI</p>
@@ -197,51 +240,129 @@ BY:-HONEY SONI(CY14)
         };
 
         const slots = [
-            { s: 600, e: 660, t: "10:00 - 11:00", l: "1st Lecture" },
-            { s: 660, e: 720, t: "11:00 - 12:00", l: "2nd Lecture" },
-            { s: 720, e: 780, t: "12:00 - 01:00", l: "3rd Lecture" },
-            { s: 780, e: 820, t: "01:00 - 01:40", l: "Lunch Break" },
-            { s: 820, e: 880, t: "01:40 - 02:40", l: "4th Lecture" },
-            { s: 880, e: 940, t: "02:40 - 03:40", l: "5th Lecture" },
-            { s: 940, e: 990, t: "03:40 - 04:30", l: "6th Lecture" }
+            { s: 600, e: 660, t: "10:00 AM - 11:00 AM", l: "1st Lecture" },
+            { s: 660, e: 720, t: "11:00 AM - 12:00 PM", l: "2nd Lecture" },
+            { s: 720, e: 780, t: "12:00 PM - 01:00 PM", l: "3rd Lecture" },
+            { s: 780, e: 820, t: "01:00 PM - 01:40 PM", l: "Lunch Break" },
+            { s: 820, e: 880, t: "01:40 PM - 02:40 PM", l: "4th Lecture" },
+            { s: 880, e: 940, t: "02:40 PM - 03:40 PM", l: "5th Lecture" },
+            { s: 940, e: 990, t: "03:40 PM - 04:30 PM", l: "6th Lecture" }
         ];
 
-        function getFullSubjectName(sub) {
+        // Decodes subject names and removes faculty codes in brackets for a clean display
+        function getCleanSubjectName(sub) {
+            if (!sub) return "UNKNOWN";
             const short = sub.split(' ')[0].split('/')[0].split('-')[0];
-            const fullName = subjectGlossary[short.toUpperCase()] || subjectGlossary[short.substring(0, 3).toUpperCase()] || sub;
-            return `${fullName} (${sub})`;
+            let fullName = subjectGlossary[short.toUpperCase()] || subjectGlossary[short.substring(0, 3).toUpperCase()] || short;
+            
+            // Append "Lab" if original string contains it and the glossary doesn't already
+            if (sub.toUpperCase().includes("LAB") && !fullName.toUpperCase().includes("LAB")) {
+                fullName += " Lab";
+            }
+            
+            return fullName.toUpperCase();
         }
 
         function update() {
             const now = new Date();
             const mins = now.getHours() * 60 + now.getMinutes();
             const dayMap = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-            const currentDay = dayMap[now.getDay()];
+            const currentDayStr = dayMap[now.getDay()];
 
-            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-GB');
+            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true 
+            });
             document.getElementById('live-date').innerText = now.toDateString().toUpperCase();
 
-            let found = false;
-            if (schedule[currentDay]) {
+            document.querySelectorAll('.active-node').forEach(el => el.classList.remove('active-node'));
+
+            let foundIdx = -1;
+            if (schedule[currentDayStr]) {
                 slots.forEach((slot, i) => {
-                    if (mins >= slot.s && mins < slot.e) {
-                        const sub = schedule[currentDay][i];
-                        document.getElementById('current-subject').innerText = getFullSubjectName(sub);
-                        document.getElementById('countdown').innerText = `${slot.e - mins}m`;
-                        document.getElementById('session-progress').style.width = `${((mins - slot.s) / (slot.e - slot.s)) * 100}%`;
-                        document.getElementById('session-label').innerText = "Lecture Started";
-                        document.getElementById('session-status').innerText = slot.l;
-                        found = true;
-                    }
+                    if (mins >= slot.s && mins < slot.e) foundIdx = i;
                 });
             }
 
-            if (!found) {
+            if (foundIdx !== -1) {
+                const daySched = schedule[currentDayStr];
+                const sub = daySched[foundIdx];
+                
+                let blockStartIdx = foundIdx;
+                let blockEndIdx = foundIdx;
+
+                if (sub.includes("LAB")) {
+                    while (blockStartIdx > 0 && daySched[blockStartIdx - 1] === sub) blockStartIdx--;
+                    while (blockEndIdx < daySched.length - 1 && daySched[blockEndIdx + 1] === sub) blockEndIdx++;
+                }
+
+                const startTime = slots[blockStartIdx].s;
+                const endTime = slots[blockEndIdx].e;
+                const totalDuration = endTime - startTime;
+                
+                let sessionLabel;
+                if (sub.includes("LAB")) {
+                    sessionLabel = "Operation: Lab Session";
+                } else if (sub === "LUNCH") {
+                    sessionLabel = "Cooling: Lunch Break";
+                } else {
+                    sessionLabel = slots[foundIdx].l;
+                }
+
+                document.getElementById('current-subject').innerText = getCleanSubjectName(sub);
+                document.getElementById('countdown').innerText = `${endTime - mins}m`;
+                document.getElementById('session-progress').style.width = `${((mins - startTime) / totalDuration) * 100}%`;
+                document.getElementById('session-label').innerText = "Lecture Started";
+                document.getElementById('session-status').innerText = `Total Mission: ${totalDuration}m | ${sessionLabel}`;
+
+                for (let j = blockStartIdx; j <= blockEndIdx; j++) {
+                    const cell = document.getElementById(`cell-${currentDayStr}-${j}`);
+                    if (cell) cell.classList.add('active-node');
+                }
+
+            } else {
                 document.getElementById('current-subject').innerText = mins < 600 ? "IDLE_STANDBY" : "OFFLINE";
                 document.getElementById('session-label').innerText = "STATUS";
                 document.getElementById('session-status').innerText = mins < 600 ? "Awaiting 10:00 Sequence" : "Daily Missions Over";
                 document.getElementById('countdown').innerText = "--";
                 document.getElementById('session-progress').style.width = "0%";
+            }
+
+            const nextSubjectElem = document.getElementById('next-subject');
+            const nextTimeElem = document.getElementById('next-time');
+            const nextLabelElem = document.getElementById('next-label');
+            const nextTimeLabelElem = document.getElementById('next-time-label');
+
+            if (schedule[currentDayStr]) {
+                let nextIdx = -1;
+                if (foundIdx === -1) {
+                    nextIdx = slots.findIndex(s => s.s > mins);
+                } else {
+                    let searchIdx = foundIdx;
+                    while (searchIdx < schedule[currentDayStr].length - 1 && schedule[currentDayStr][searchIdx + 1] === schedule[currentDayStr][foundIdx]) {
+                        searchIdx++;
+                    }
+                    if (searchIdx < schedule[currentDayStr].length - 1) {
+                        nextIdx = searchIdx + 1;
+                    }
+                }
+
+                if (nextIdx !== -1) {
+                    nextSubjectElem.innerText = getCleanSubjectName(schedule[currentDayStr][nextIdx]);
+                    nextTimeElem.innerText = slots[nextIdx].t.split(' - ')[0];
+                    nextLabelElem.innerText = "Next Target";
+                    nextTimeLabelElem.style.display = "block";
+                    nextTimeElem.style.display = "block";
+                } else {
+                    nextSubjectElem.innerText = "SEE YOU SOON";
+                    nextLabelElem.innerText = "Mission Complete";
+                    nextTimeLabelElem.style.display = "none";
+                    nextTimeElem.style.display = "none";
+                }
+            } else {
+                nextSubjectElem.innerText = "SEE YOU SOON";
+                nextLabelElem.innerText = "Unit Offline";
+                nextTimeLabelElem.style.display = "none";
+                nextTimeElem.style.display = "none";
             }
         }
 
@@ -249,19 +370,13 @@ BY:-HONEY SONI(CY14)
             const subjects = new Set();
             Object.values(schedule).forEach(dayArr => {
                 dayArr.forEach(sub => { 
-                    if(sub === "LUNCH") return;
-                    if(sub.startsWith("COM")) {
-                        subjects.add("COMMUNICATION SKILLS");
-                    } else {
-                        subjects.add(sub);
-                    }
+                    if(sub !== "LUNCH") subjects.add(sub.startsWith("COM") ? "COMMUNICATION SKILLS" : sub);
                 });
             });
             const selector = document.getElementById('subject-selector');
             Array.from(subjects).sort().forEach(sub => {
                 const opt = document.createElement('option');
-                opt.value = sub;
-                opt.innerText = sub;
+                opt.value = sub; opt.innerText = sub;
                 selector.appendChild(opt);
             });
         }
@@ -270,41 +385,27 @@ BY:-HONEY SONI(CY14)
             const target = document.getElementById('subject-selector').value;
             const container = document.getElementById('recon-results');
             container.innerHTML = '';
-
             if (!target) {
-                container.innerHTML = '<div class="text-[10px] text-green-900 italic py-2 text-center">Awaiting target selection...</div>';
+                container.innerHTML = '<div class="text-[10px] text-green-900 italic py-2 text-center">Awaiting target...</div>';
                 return;
             }
-
             for (const day in schedule) {
                 const daySessions = schedule[day];
                 for (let i = 0; i < daySessions.length; i++) {
                     const sub = daySessions[i];
-                    const isMatch = (target === "COMMUNICATION SKILLS" && sub.startsWith("COM")) || (sub === target);
-                    
-                    if (isMatch) {
-                        let displayTime = slots[i].t;
-                        let duration = 60;
-                        let labelSuffix = "";
-
-                        if (i + 1 < daySessions.length && daySessions[i + 1] === sub) {
-                            const combinedEnd = slots[i + 1].t.split(' - ')[1];
-                            const combinedStart = slots[i].t.split(' - ')[0];
-                            displayTime = `${combinedStart} - ${combinedEnd}`;
-                            duration = 110; 
-                            labelSuffix = " (LAB_CONSOLIDATED)";
-                            i++; 
+                    if ((target === "COMMUNICATION SKILLS" && sub.startsWith("COM")) || sub === target) {
+                        let displayTime = slots[i].t, start = slots[i].s, end = slots[i].e;
+                        if (sub.includes("LAB") || sub === target) {
+                            while (i + 1 < daySessions.length && daySessions[i + 1] === sub) {
+                                end = slots[i + 1].e;
+                                i++;
+                            }
+                            displayTime = `${displayTime.split(' - ')[0]} - ${slots[i].t.split(' - ')[1]}`;
                         }
-
+                        
                         const div = document.createElement('div');
                         div.className = "recon-item p-2 bg-black/40 rounded border border-white/5 flex justify-between items-center text-[10px] mb-1";
-                        div.innerHTML = `
-                            <div>
-                                <span class="text-green-500 font-bold">${day}</span>
-                                <span class="text-gray-500 ml-2">${displayTime}${labelSuffix}</span>
-                            </div>
-                            <div class="text-green-800 font-bold">${duration} MIN</div>
-                        `;
+                        div.innerHTML = `<div><span class="text-green-500 font-bold">${day}</span><span class="text-gray-500 ml-2">${displayTime}</span></div><div class="text-green-800 font-bold">${end - start} MIN</div>`;
                         container.appendChild(div);
                     }
                 }
@@ -315,16 +416,22 @@ BY:-HONEY SONI(CY14)
             const body = document.getElementById('timetable-body');
             const dayMap = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
             const today = dayMap[new Date().getDay()];
-            
             for (const day in schedule) {
                 const tr = document.createElement('tr');
                 const isToday = day === today;
                 tr.className = isToday ? "bg-green-500/10 text-white" : "border-b border-gray-900/30 opacity-40";
                 
-                let html = `<td class="p-3 font-bold ${isToday ? 'text-green-400' : 'text-green-900'}">${day.charAt(0)}</td>`;
-                schedule[day].forEach(sub => {
+                let html = `<td class="p-3 font-bold text-left ${isToday ? 'text-green-400' : 'text-green-900'}">${day.charAt(0)}</td>`;
+                
+                schedule[day].forEach((sub, i) => {
                     const cleanName = sub.split(' ')[0];
-                    html += `<td class="p-3">${cleanName}</td>`;
+                    let displayName = cleanName;
+                    const isLab = sub.includes("LAB");
+                    if (isLab) {
+                        displayName += " (L)";
+                    }
+
+                    html += `<td class="p-3" id="cell-${day}-${i}">${displayName}</td>`;
                 });
                 tr.innerHTML = html;
                 body.appendChild(tr);
@@ -338,6 +445,5 @@ BY:-HONEY SONI(CY14)
     </script>
 </body>
 </html>
-
 
 
