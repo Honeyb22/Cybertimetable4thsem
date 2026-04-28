@@ -1,4 +1,4 @@
-BY:- HONEY SONI (CY14)
+BY :- HONEY SONI CY14
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -156,7 +156,7 @@ BY:- HONEY SONI (CY14)
         </div>
     </section>
 
-    <!-- NEXT UPCOMING LECTURE TAB (Persistent) -->
+    <!-- NEXT UPCOMING LECTURE TAB -->
     <section id="upcoming-card" class="mobile-card p-4 upcoming-glow">
         <div class="flex justify-between items-center">
             <div class="space-y-1">
@@ -173,7 +173,7 @@ BY:- HONEY SONI (CY14)
     <!-- Operational Schedule -->
     <div class="mobile-card overflow-hidden">
         <div class="bg-green-900/10 p-3 border-b border-green-900/30">
-            <span class="text-[10px] font-bold uppercase tracking-wider">Operational Schedule (BTIRT)</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider">Consolidated Schedule (2026)</span>
         </div>
         
         <div class="overflow-x-auto no-scrollbar">
@@ -195,6 +195,7 @@ BY:- HONEY SONI (CY14)
         </div>
     </div>
 
+    <!-- Recon Finder -->
     <section class="mobile-card p-4 space-y-3">
         <div class="flex items-center gap-2 border-b border-green-900/30 pb-2">
             <span class="text-[10px] font-bold uppercase tracking-widest text-green-700">Recon_Finder</span>
@@ -217,13 +218,14 @@ BY:- HONEY SONI (CY14)
     </footer>
 
     <script>
+        // Updated schedule from consolidated timetable image
         const schedule = {
-            "MON": ["CN (SK)", "OS LAB (DR.PB)", "OS LAB (DR.PB)", "LUNCH", "COM SKILLS / DPB", "LA (AJ)", "DBMS (JK)"],
-            "TUE": ["OS (DR.PB)", "FCS (AU)", "DBMS (JK)", "LUNCH", "COM SKILLS / AV", "PYTHON LAB (AV)", "PYTHON LAB (AV)"],
-            "WED": ["OS (DR.PB)", "CN (SK)", "LA (AJ)", "LUNCH", "COM SKILLS / SK", "DBMS (JK)", "LA (AJ)"],
-            "THU": ["FCS (AU)", "LA (AJ)", "CN (SK)", "LUNCH", "COM SKILLS / PNP", "DBMS LAB", "DBMS LAB"],
-            "FRI": ["FCS (AU)", "LIB / MENTOR", "INTERNSHIP (JK)", "LUNCH", "COM SKILLS / AU", "PYTHON LAB (AV)", "PYTHON LAB (AV)"],
-            "SAT": ["FCS LAB (AU)", "FCS LAB (AU)", "LA (AJ)", "LUNCH", "OS (DR.PB)", "CN LAB (SK)", "CN LAB (SK)"]
+            "MON": ["CN (SK)", "OS - LAB (DR.PB)", "OS - LAB (DR.PB)", "LUNCH", "COM. SKILLS (MS)", "JAVA WORK SHOP (VR)", "JAVA WORK SHOP (VR)"],
+            "TUE": ["OS (DR.PB)", "FCS (AU)", "DBMS (JK)", "LUNCH", "COM. SKILLS (MS)", "PYTHON - LAB (AV)", "LA (AJ)"],
+            "WED": ["OS (DR.PB)", "CN (SK)", "LA (AJ)", "LUNCH", "COM. SKILLS (MS)", "JAVA WORK SHOP (VR)", "JAVA WORK SHOP (VR)"],
+            "THU": ["FCS (AU)", "LA (AJ)", "CN (SK)", "LUNCH", "COM. SKILLS (MS)", "DBMS - LAB (JK)", "DBMS - LAB (JK)"],
+            "FRI": ["FCS (AU)", "LIB/MENTORING", "DBMS (JK)", "LUNCH", "COM. SKILLS (MS)", "PYTHON - LAB (AV)", "LA (AJ)"],
+            "SAT": ["FCS-LAB (AU)", "CN-LAB (SK)", "LA (AJ)", "LUNCH", "OS (DR.PB)", "DBMS (JK)", "JAVA WORK SHOP (VR)"]
         };
 
         const subjectGlossary = {
@@ -232,33 +234,31 @@ BY:- HONEY SONI (CY14)
             "DBMS": "Database Management System",
             "FCS": "Fundamentals of Cyber Security",
             "LA": "Linear Algebra",
-            "COM": "Communication Skills",
+            "COM.": "Communication Skills",
             "PYTHON": "Python Programming",
-            "LIB": "Library Research",
-            "INTERNSHIP": "Field Internship",
+            "LIB/MENTORING": "Library / Mentoring",
+            "JAVA": "Java Workshop",
             "LUNCH": "Lunch Break"
         };
 
+        // Slots calibrated to exact Consolidated Image timings
         const slots = [
-            { s: 600, e: 660, t: "10:00 AM - 11:00 AM", l: "1st Lecture" },
-            { s: 660, e: 720, t: "11:00 AM - 12:00 PM", l: "2nd Lecture" },
-            { s: 720, e: 780, t: "12:00 PM - 01:00 PM", l: "3rd Lecture" },
-            { s: 780, e: 820, t: "01:00 PM - 01:40 PM", l: "Lunch Break" },
-            { s: 820, e: 880, t: "01:40 PM - 02:40 PM", l: "4th Lecture" },
-            { s: 880, e: 940, t: "02:40 PM - 03:40 PM", l: "5th Lecture" },
-            { s: 940, e: 990, t: "03:40 PM - 04:30 PM", l: "6th Lecture" }
+            { s: 600, e: 660, t: "10:00 AM - 11:00 AM", l: "I" },
+            { s: 660, e: 720, t: "11:00 AM - 12:00 PM", l: "II" },
+            { s: 720, e: 780, t: "12:00 PM - 01:00 PM", l: "III" },
+            { s: 780, e: 820, t: "01:00 PM - 01:40 PM", l: "LUNCH" },
+            { s: 820, e: 880, t: "01:40 PM - 02:40 PM", l: "IV" },
+            { s: 880, e: 940, t: "02:40 PM - 03:40 PM", l: "V" },
+            { s: 940, e: 990, t: "03:40 PM - 04:30 PM", l: "VI" }
         ];
 
-        // Decodes subject names and removes faculty codes in brackets for a clean display
         function getCleanSubjectName(sub) {
             if (!sub) return "UNKNOWN";
             const short = sub.split(' ')[0].split('/')[0].split('-')[0];
             let fullName = subjectGlossary[short.toUpperCase()] || subjectGlossary[short.substring(0, 3).toUpperCase()] || short;
             
-            // Append "Lab" if original string contains it and the glossary doesn't already
-            if (sub.toUpperCase().includes("LAB") && !fullName.toUpperCase().includes("LAB")) {
-                fullName += " Lab";
-            }
+            if (sub.toUpperCase().includes("LAB") && !fullName.toUpperCase().includes("LAB")) fullName += " Lab";
+            if (sub.toUpperCase().includes("WORK SHOP") && !fullName.toUpperCase().includes("WORKSHOP")) fullName += " Workshop";
             
             return fullName.toUpperCase();
         }
@@ -290,29 +290,28 @@ BY:- HONEY SONI (CY14)
                 let blockStartIdx = foundIdx;
                 let blockEndIdx = foundIdx;
 
-                if (sub.includes("LAB")) {
-                    while (blockStartIdx > 0 && daySched[blockStartIdx - 1] === sub) blockStartIdx--;
-                    while (blockEndIdx < daySched.length - 1 && daySched[blockEndIdx + 1] === sub) blockEndIdx++;
-                }
+                // Lab/Workshop Consolidation
+                while (blockStartIdx > 0 && daySched[blockStartIdx - 1] === sub) blockStartIdx--;
+                while (blockEndIdx < daySched.length - 1 && daySched[blockEndIdx + 1] === sub) blockEndIdx++;
 
                 const startTime = slots[blockStartIdx].s;
                 const endTime = slots[blockEndIdx].e;
                 const totalDuration = endTime - startTime;
                 
                 let sessionLabel;
-                if (sub.includes("LAB")) {
-                    sessionLabel = "Operation: Lab Session";
+                if (sub.includes("LAB") || sub.includes("WORK SHOP")) {
+                    sessionLabel = "Operation: Deep Dive";
                 } else if (sub === "LUNCH") {
-                    sessionLabel = "Cooling: Lunch Break";
+                    sessionLabel = "Cooling Protocol";
                 } else {
-                    sessionLabel = slots[foundIdx].l;
+                    sessionLabel = `Phase ${slots[foundIdx].l}`;
                 }
 
                 document.getElementById('current-subject').innerText = getCleanSubjectName(sub);
                 document.getElementById('countdown').innerText = `${endTime - mins}m`;
                 document.getElementById('session-progress').style.width = `${((mins - startTime) / totalDuration) * 100}%`;
                 document.getElementById('session-label').innerText = "Lecture Started";
-                document.getElementById('session-status').innerText = `Total Mission: ${totalDuration}m | ${sessionLabel}`;
+                document.getElementById('session-status').innerText = `Window: ${totalDuration}m | ${sessionLabel}`;
 
                 for (let j = blockStartIdx; j <= blockEndIdx; j++) {
                     const cell = document.getElementById(`cell-${currentDayStr}-${j}`);
@@ -327,6 +326,7 @@ BY:- HONEY SONI (CY14)
                 document.getElementById('session-progress').style.width = "0%";
             }
 
+            // Next Lecture Logic
             const nextSubjectElem = document.getElementById('next-subject');
             const nextTimeElem = document.getElementById('next-time');
             const nextLabelElem = document.getElementById('next-label');
@@ -370,7 +370,10 @@ BY:- HONEY SONI (CY14)
             const subjects = new Set();
             Object.values(schedule).forEach(dayArr => {
                 dayArr.forEach(sub => { 
-                    if(sub !== "LUNCH") subjects.add(sub.startsWith("COM") ? "COMMUNICATION SKILLS" : sub);
+                    if(sub !== "LUNCH") {
+                        const base = sub.startsWith("COM") ? "COMMUNICATION SKILLS" : sub.split(' (')[0].split(' - ')[0];
+                        subjects.add(base.trim());
+                    }
                 });
             });
             const selector = document.getElementById('subject-selector');
@@ -393,19 +396,30 @@ BY:- HONEY SONI (CY14)
                 const daySessions = schedule[day];
                 for (let i = 0; i < daySessions.length; i++) {
                     const sub = daySessions[i];
-                    if ((target === "COMMUNICATION SKILLS" && sub.startsWith("COM")) || sub === target) {
-                        let displayTime = slots[i].t, start = slots[i].s, end = slots[i].e;
-                        if (sub.includes("LAB") || sub === target) {
-                            while (i + 1 < daySessions.length && daySessions[i + 1] === sub) {
-                                end = slots[i + 1].e;
-                                i++;
-                            }
-                            displayTime = `${displayTime.split(' - ')[0]} - ${slots[i].t.split(' - ')[1]}`;
+                    if (sub.includes(target) || (target === "COMMUNICATION SKILLS" && sub.startsWith("COM"))) {
+                        let startSlot = slots[i].l, startMins = slots[i].s, endMins = slots[i].e, endSlot = slots[i].l;
+                        let displayTime = slots[i].t;
+                        // Recon Scan: Merge consecutive identical sessions
+                        while (i + 1 < daySessions.length && daySessions[i + 1] === sub) {
+                            endMins = slots[i + 1].e;
+                            endSlot = slots[i + 1].l;
+                            i++;
                         }
+                        
+                        const slotRange = startSlot === endSlot ? `Slot ${startSlot}` : `Slots ${startSlot}-${endSlot}`;
+                        displayTime = `${displayTime.split(' - ')[0]} - ${slots[i].t.split(' - ')[1]}`;
+                        const totalDur = endMins - startMins;
                         
                         const div = document.createElement('div');
                         div.className = "recon-item p-2 bg-black/40 rounded border border-white/5 flex justify-between items-center text-[10px] mb-1";
-                        div.innerHTML = `<div><span class="text-green-500 font-bold">${day}</span><span class="text-gray-500 ml-2">${displayTime}</span></div><div class="text-green-800 font-bold">${end - start} MIN</div>`;
+                        div.innerHTML = `
+                            <div>
+                                <span class="text-green-500 font-bold">${day}</span>
+                                <span class="text-gray-500 ml-2">${displayTime}</span>
+                                <div class="text-[8px] text-green-900 uppercase font-bold">${slotRange}</div>
+                            </div>
+                            <div class="text-green-800 font-bold">${totalDur} MIN</div>
+                        `;
                         container.appendChild(div);
                     }
                 }
@@ -426,10 +440,8 @@ BY:- HONEY SONI (CY14)
                 schedule[day].forEach((sub, i) => {
                     const cleanName = sub.split(' ')[0];
                     let displayName = cleanName;
-                    const isLab = sub.includes("LAB");
-                    if (isLab) {
-                        displayName += " (L)";
-                    }
+                    const isLab = sub.includes("LAB") || sub.includes("WORK SHOP");
+                    if (isLab) displayName += " (L)";
 
                     html += `<td class="p-3" id="cell-${day}-${i}">${displayName}</td>`;
                 });
@@ -445,5 +457,3 @@ BY:- HONEY SONI (CY14)
     </script>
 </body>
 </html>
-
-
